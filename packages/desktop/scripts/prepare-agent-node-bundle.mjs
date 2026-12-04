@@ -129,6 +129,21 @@ const officialPluginPackages = [
     stagedPath: "packages/image-search-plugin",
   },
   {
+    packageName: "@zcode/model-gateway-plugin",
+    relativePath: "apps/zcode-cli/packages/model-gateway-plugin",
+    requiresRuntime: false,
+    requiredSeedPaths: [
+      "commands/gateway.md",
+      "scripts/config.js",
+      "scripts/router.js",
+      "scripts/protocol.js",
+      "scripts/server.js",
+      "scripts/mcp-server.js",
+    ],
+    requiredRuntimePaths: [],
+    stagedPath: "packages/model-gateway-plugin",
+  },
+  {
     packageName: "@zcode/pdf-plugin",
     relativePath: "apps/zcode-cli/packages/pdf-plugin",
     requiresRuntime: true,

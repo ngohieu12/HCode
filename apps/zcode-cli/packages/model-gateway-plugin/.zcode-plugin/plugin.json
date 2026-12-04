@@ -1,0 +1,85 @@
+{
+  "name": "model-gateway",
+  "version": "0.1.0",
+  "description": "Local model gateway integrated into HCode that automatically selects and fails over across your configured providers and models.",
+  "description_i18n": {
+    "en": "Local model gateway integrated into HCode that automatically selects and fails over across your configured providers and models.",
+    "en-US": "Local model gateway integrated into HCode that automatically selects and fails over across your configured providers and models.",
+    "vi-VN": "Plugin gateway cục bộ tích hợp trong HCode, tự động chọn model và chuyển dự phòng từ danh sách provider đã cấu hình."
+  },
+  "author": {
+    "name": "HCode"
+  },
+  "license": "MIT",
+  "commands": "commands",
+  "mcpServers": {
+    "model-gateway": {
+      "type": "stdio",
+      "alwaysLoad": true,
+      "command": "node",
+      "args": ["${ZCODE_PLUGIN_ROOT}/scripts/mcp-server.js"],
+      "cwd": "${ZCODE_PROJECT_DIR}",
+      "env": {
+        "HCODE_GATEWAY_DATA": "${ZCODE_PLUGIN_DATA}",
+        "HCODE_GATEWAY_STRATEGY": "${user_config.strategy}",
+        "HCODE_GATEWAY_PORT": "${user_config.port}",
+        "HCODE_GATEWAY_FAST_MODEL": "${user_config.fastModel}",
+        "HCODE_GATEWAY_BALANCED_MODEL": "${user_config.balancedModel}",
+        "HCODE_GATEWAY_STRONG_MODEL": "${user_config.strongModel}",
+        "HCODE_GATEWAY_VISION_MODEL": "${user_config.visionModel}",
+        "HCODE_GATEWAY_COOLDOWN_SECONDS": "${user_config.cooldownSeconds}",
+        "HCODE_GATEWAY_AUTO_REGISTER": "${user_config.autoRegisterProvider}"
+      }
+    }
+  },
+  "userConfig": {
+    "strategy": {
+      "type": "string",
+      "title": "Routing strategy",
+      "description": "How auto selects a model: smart (by prompt complexity/type), priority (follow provider/model order with failover), or round-robin.",
+      "default": "smart"
+    },
+    "port": {
+      "type": "number",
+      "title": "Local port",
+      "description": "Loopback port on 127.0.0.1. Use 0 to automatically choose an available port.",
+      "default": 0
+    },
+    "fastModel": {
+      "type": "string",
+      "title": "Fast tier model",
+      "description": "Optional override (providerId/modelId) used for short, simple prompts in smart mode.",
+      "default": ""
+    },
+    "balancedModel": {
+      "type": "string",
+      "title": "Balanced tier model",
+      "description": "Optional override (providerId/modelId) used for general prompts in smart mode.",
+      "default": ""
+    },
+    "strongModel": {
+      "type": "string",
+      "title": "Strong tier model",
+      "description": "Optional override (providerId/modelId) used for coding, reasoning, or long-context prompts in smart mode.",
+      "default": ""
+    },
+    "visionModel": {
+      "type": "string",
+      "title": "Vision tier model",
+      "description": "Optional override (providerId/modelId) used when prompts include images.",
+      "default": ""
+    },
+    "cooldownSeconds": {
+      "type": "number",
+      "title": "Failure cooldown (seconds)",
+      "description": "How long to temporarily skip a model after a rate-limit (429), server error (5xx), or network failure.",
+      "default": 60
+    },
+    "autoRegisterProvider": {
+      "type": "boolean",
+      "title": "Auto-register Auto Gateway provider",
+      "description": "Automatically add and keep the hcode-gateway (auto) provider updated in ~/.hcode/v2/provider_config.json.",
+      "default": true
+    }
+  }
+}
