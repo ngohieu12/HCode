@@ -389,6 +389,40 @@ export const OFFICIAL_PLUGIN_DEFINITIONS: readonly OfficialPluginDefinition[] = 
     // marketplace 条目都对齐；具体版本由原子 producer bump 工作流维护。
     version: "0.6.5",
   },
+  {
+    name: "model-gateway",
+    defaultEnabled: false,
+    listing: {
+      author: { name: "HCode" },
+      category: "productivity",
+      displayName: "Auto Model Gateway",
+      displayName_i18n: {
+        "en-US": "Auto Model Gateway",
+        "vi-VN": "Auto Model Gateway",
+      },
+      description_i18n: {
+        "en-US":
+          "Local model gateway integrated into HCode that automatically selects and fails over across your configured providers and models.",
+        "vi-VN":
+          "Plugin gateway cục bộ tích hợp trong HCode, tự động chọn model và chuyển dự phòng từ danh sách provider đã cấu hình.",
+      },
+    },
+    rootCandidates: [
+      "packages/model-gateway-plugin",
+      "../model-gateway-plugin",
+      "../../model-gateway-plugin",
+      "../../../model-gateway-plugin",
+    ],
+    requiredSeedPaths: [
+      "commands/gateway.md",
+      "scripts/config.js",
+      "scripts/router.js",
+      "scripts/protocol.js",
+      "scripts/server.js",
+      "scripts/mcp-server.js",
+    ],
+    version: "0.1.0",
+  },
 ];
 
 // 在 official plugin 定义里标了 defaultEnabled: true 的, 拼成 `<name>@<marketplace>` 形式,

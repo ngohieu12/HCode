@@ -1,0 +1,10 @@
+{
+  "name": "@zcode/model-gateway-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Bundled HCode plugin gateway that automatically selects the best model from your configured providers.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}
